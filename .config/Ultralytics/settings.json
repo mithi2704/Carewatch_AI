@@ -1,0 +1,21 @@
+{
+  "settings_version": "0.0.6",
+  "datasets_dir": "C:\\Users\\Mithilesh\\Downloads\\CAREWATCH_AI_Complete_Integration_Phase6\\carewatch-ai\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "1df68a75b164b1e0fe8a75f0e460d4e5f20a691712548a76325675c8845af821",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "hub": true,
+  "mlflow": true,
+  "neptune": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

@@ -1,0 +1,17 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart
+pydantic>=2
+numpy
+scipy
+opencv-python-headless
+ultralytics        # YOLO + ByteTrack (weights download on first use)
+tensorflow         # YAMNet
+tensorflow-hub
+pytest
+httpx
+python-dotenv
+
+sounddevice>=0.4.6  # optional continuous microphone capture; requires OS audio support
+
+cryptography>=42.0

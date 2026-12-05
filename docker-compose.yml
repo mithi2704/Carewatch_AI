@@ -1,0 +1,50 @@
+services:
+  carewatch-api:
+    build: .
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DB_PATH: /data/carewatch.db
+      ENVIRONMENT: production
+      ALLOW_LEGACY_API_KEYS: "false"
+      HOUSEHOLD_ID: ${HOUSEHOLD_ID:?Set a unique HOUSEHOLD_ID for this household}
+      REQUIRE_VERIFIED_EMAIL: "true"
+    volumes:
+      - carewatch-data:/data
+      - carewatch-models:/models
+    expose:
+      - "8000"
+    networks:
+      - carewatch-internal
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+    init: true
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      CAREWATCH_DOMAIN: ${CAREWATCH_DOMAIN:?Set CAREWATCH_DOMAIN in your shell or .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend:/srv/frontend:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - carewatch-internal
+    depends_on:
+      - carewatch-api
+
+volumes:
+  carewatch-data:
+  carewatch-models:
+  caddy-data:
+  caddy-config:
+
+networks:
+  carewatch-internal:

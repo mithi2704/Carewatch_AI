@@ -1,0 +1,22 @@
+{$CAREWATCH_DOMAIN} {
+    encode zstd gzip
+    header {
+        -Server
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    }
+    handle /api/* {
+        reverse_proxy carewatch-api:8000
+    }
+    handle /ws/* {
+        reverse_proxy carewatch-api:8000
+    }
+    handle {
+        root * /srv/frontend
+        try_files {path} /index.html
+        file_server
+    }
+}

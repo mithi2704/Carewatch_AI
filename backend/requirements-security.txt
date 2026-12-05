@@ -1,0 +1,3 @@
+# Optional static/dependency security checks; these do not replace penetration testing.
+bandit>=1.7.9
+pip-audit>=2.7.3
